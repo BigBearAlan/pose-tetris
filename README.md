@@ -13,11 +13,11 @@ Pose Tetris is a browser-based Tetris game controlled by body gestures through y
 
 ## Controls
 
-- Lean body: move 2 spaces opposite
 - Lift left hand: move right
 - Lift right hand: move left
+- Lean body left/right: move 2 spaces left/right
 - Lift both hands: change block
-- Kick: hard drop
+- Kick/lift foot: hard drop
 
 ## How To Run
 
