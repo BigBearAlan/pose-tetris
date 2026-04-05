@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pose Tetris</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div id="countdownOverlay" class="countdown-overlay" hidden>
+      <div class="countdown-core">
+        <span id="countdownValue" class="countdown-value">5</span>
+        <p class="countdown-label">Get ready</p>
+      </div>
+    </div>
+
+    <main class="app-shell">
+      <section class="headline">
+        <div class="headline-copy">
+          <p class="eyebrow">MediaPipe Pose + HTML5 Canvas</p>
+          <h1>Pose Tetris</h1>
+          <p class="intro">
+            Control falling blocks with your body. Stand inside the center
+            guide, lean to move two spaces, lift one hand to nudge, lift both
+            hands to change the block, and kick to hard drop.
+          </p>
+        </div>
+
+        <div class="headline-actions">
+          <div class="status-chip">
+            <span>Status</span>
+            <strong id="status">Waiting to start</strong>
+          </div>
+          <div class="button-row">
+            <button id="startButton" class="primary-button" type="button">
+              Start Camera &amp; Track Body
+            </button>
+            <button id="pauseButton" class="secondary-button" type="button" disabled>
+              Pause
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="game-panel">
+          <div class="game-stage">
+            <canvas
+              id="game"
+              width="440"
+              height="880"
+              aria-label="Tetris game canvas"
+            ></canvas>
+            <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+          </div>
+
+          <div class="score-strip">
+            <div class="metric-block">
+              <span>Score</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="metric-block">
+              <span>Lines</span>
+              <strong id="lines">0</strong>
+            </div>
+            <div class="metric-block">
+              <span>Level</span>
+              <strong id="level">1</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="vision-panel">
+          <div class="camera-stack">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="overlay" width="640" height="480"></canvas>
+            <div class="camera-caption">
+              <span>Body View</span>
+              <span id="poseStateText">MediaPipe: no body detected</span>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <section class="info-panel">
+              <p class="section-kicker">Body controls</p>
+              <ul class="instruction-list">
+                <li>
+                  <span>Lean body</span>
+                  <strong>Move 2 spaces opposite</strong>
+                </li>
+                <li>
+                  <span>Lift left hand</span>
+                  <strong>Move right</strong>
+                </li>
+                <li>
+                  <span>Lift right hand</span>
+                  <strong>Move left</strong>
+                </li>
+                <li>
+                  <span>Kick</span>
+                  <strong>Hard drop</strong>
+                </li>
+                <li>
+                  <span>Lift both hands</span>
+                  <strong>Change block</strong>
+                </li>
+              </ul>
+            </section>
+
+            <section class="info-panel calibration-panel">
+              <p class="section-kicker">Gesture Mode</p>
+              <p id="calibrationMessage" class="calibration-message">
+                Press start and stay inside the center guide. Lean moves
+                farther, raised hands nudge or change the block, kick hard
+                drops, and the orange lock box confirms MediaPipe is tracking
+                only the centered player.
+              </p>
+              <div class="progress-track" aria-hidden="true">
+                <div id="progressBar" class="progress-bar"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./pose.js"></script>
+    <script src="./controls.js"></script>
+    <script src="./tetris.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
